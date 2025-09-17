@@ -4,6 +4,7 @@ import {faCalendarMinus,} from "@fortawesome/free-regular-svg-icons";
 import {useOutsideClick} from "./hook/useOutsideClick";
 import {useDeterminePosition} from "./hook/useDeterminePosition";
 import {DatePickerProps} from "./type/Types";
+import '../index.css';
 import {formatDate} from "./hook/useGenerateCalendar";
 import Calendar from "./sub/Calendar";
 import Buttons from "./sub/component/Buttons";
