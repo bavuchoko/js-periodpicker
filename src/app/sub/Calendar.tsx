@@ -1,0 +1,72 @@
+import {CalendarProps} from "../type/Types";
+import {FC, useState} from "react";
+import CalendarDate from "./component/CalendarDate";
+import CalendarHeader from "./component/CalendarHeader";
+import CalendarMonth from "./component/CalendarMonth";
+
+
+const Calendar:FC<CalendarProps> =({
+                                                   lang,
+                                                   startDate,
+                                                   endDate,
+                                                   marked,
+                                                   handleSelect,
+                                                   viewYear,
+                                                   viewMonth,
+                                                   setViewYear,
+                                                   today,
+                                                   setViewMonth
+                                               })=>{
+
+    const [calendarType, setCalendarType] = useState<'DATE'|'MONTH'|'YEAR'>('DATE');
+
+
+    return (
+        <div className="js-datepicker-calendar">
+            {/* 헤더 */}
+            <CalendarHeader
+                lang={lang}
+                viewMonth={viewMonth}
+                viewYear={viewYear}
+                setViewMonth={setViewMonth}
+                setViewYear={setViewYear}
+                startDate={startDate}
+                endDate={endDate}
+                handleSelect={handleSelect}
+                calendarType={calendarType}
+                setCalendarType={setCalendarType}
+            />
+
+            {/* 날짜선택 */}
+            {calendarType ==='DATE' &&
+                <CalendarDate
+                    lang={lang}
+                    today={today}
+                    marked={marked}
+                    viewMonth={viewMonth}
+                    viewYear={viewYear}
+                    setViewMonth={setViewMonth}
+                    setViewYear={setViewYear}
+                    startDate={startDate}
+                    endDate={endDate}
+                    handleSelect={handleSelect}
+                />
+            }
+            {calendarType ==='MONTH' &&
+                <CalendarMonth
+                    calendarType={calendarType}
+                    setCalendarType={setCalendarType}
+                    lang={lang}
+                    viewMonth={viewMonth}
+                    viewYear={viewYear}
+                    setViewYear={setViewYear}
+                    setViewMonth={setViewMonth}
+                    startDate={startDate}
+                    endDate={endDate}
+                    handleSelect={handleSelect}
+                />
+            }
+        </div>
+    )
+}
+export default Calendar;

@@ -1,26 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, {useState} from 'react';
+import JsPeriodPicker from "./app/JsPeriodPicker";
 
 function App() {
-  return (
+    const [startDate, setStartDate] = useState<Date | undefined>(undefined);
+    const [endDate, setEndDate] = useState<Date | undefined>(undefined);
+    const marked = [new Date('2025-09-11'),new Date('2025-09-17'),new Date('2025-09-03'),new Date('2025-09-02')];
+    return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <JsPeriodPicker
+          startDate={startDate}
+          endDate={endDate}
+          marked={marked}
+          setStartDate={setStartDate}
+          setEndDate={setEndDate}
+          onClear={() => {setStartDate(undefined); setEndDate(undefined)}}
+          onSave={()=>console.log("save")}
+          onChange={(v)=>console.log(v)}
+      />
     </div>
-  );
+    );
 }
 
 export default App;
